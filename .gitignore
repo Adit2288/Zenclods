@@ -1,26 +1,22 @@
 node_modules/
-build/
 dist/
-coverage/
-.DS_Store
-*.log
-
-# Secrets
-.env
-.env.*
+target/
+.env*
 !.env.example
-client_secret*.json
-credentials.json
 *.pem
+*.p12
 *.key
-
-# Runtime database and uploads
-data/
-uploads/
-
-# AI Studio internal artifacts
-.aistudio/
-
-# Local editor settings
+client_secret*
+*.log
 .idea/
 .vscode/
+*.zip
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
+uploads/
+*.dump
+*.sql.gz
+*.bak
+*.sql.bak
