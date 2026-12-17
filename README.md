@@ -1,6 +1,6 @@
 # Zenclods
 
-**Week 1** · [Member 1 — Access](docs/1-Access.md)
+**Week 2** · [Member 1 — Access](docs/1-Access.md) · [Member 2 — Police](docs/2-Police.md)
 
 A civic reporting project for Bangladesh. React and Tailwind run in the browser. Spring Boot handles REST requests, authorization and database transactions. Spring Data JPA manages accounts, Spring JDBC runs the workflow queries and Flyway versions the MySQL schema.
 

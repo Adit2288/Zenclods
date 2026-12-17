@@ -37,7 +37,7 @@ button:disabled {
   opacity: 0.56;
   cursor: progress;
 }
-svg {
+svg:not(.leaflet-zoom-animated) {
   width: 18px;
   height: 18px;
   flex: none;
@@ -580,10 +580,8 @@ a {
   margin-left: 0;
 }
 .leaflet-container {
-  background: #201d2c;
-}
-.leaflet-tile-pane {
-  filter: grayscale(0.9) invert(1) hue-rotate(180deg) brightness(1.45) contrast(0.88);
+  background: #e4e9e7;
+  color-scheme: light;
 }
 .leaflet-container a {
   color: #39324d;
@@ -592,4 +590,49 @@ a {
   background: #17151d;
   color: white;
   border: 1px solid #c8bbff;
+}
+
+.case-assignment {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  border-color: #b29bff35;
+  background: #a685ff08;
+}
+.case-assignment h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+}
+.case-assignment h3 svg {
+  color: var(--purple);
+}
+.assignment-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.assignment-summary strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.case-assignment p {
+  margin: 0;
+}
+.case-assignment form {
+  gap: 10px;
+}
+.case-queue-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.case-queue-tabs button[aria-pressed='true'] {
+  color: var(--purple);
+  border-color: #ad9aff77;
+  background: #a685ff18;
 }
