@@ -1,6 +1,0 @@
-{
-  "name": "SentinelX",
-  "description": "Integrated digital platform for Crime Reporting, Public Safety, Emergency SOS, BSTI Price Verification, and Consumer Rights Protection in Bangladesh.",
-  "requestFramePermissions": ["camera", "geolocation"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
