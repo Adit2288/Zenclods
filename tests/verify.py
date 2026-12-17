@@ -81,3 +81,25 @@ other = account("CITIZEN")
 p = account("POLICE")
 a("admin/accounts", status=403)
 print("Identity / access passed")
+r = a(
+    "incidents",
+    dict(
+        kind="GD",
+        title="Lost document",
+        description="Lost on a walk",
+        category="Lost property",
+        lat=lat,
+        lng=90.42,
+        weather="Clear",
+        landmark="Gate",
+        occurred="2026-01-12T15:20",
+    ),
+)
+ref = r["ref"]
+path = "filings/" + ref
+other(path, status=404)
+assert p(path)["officer_id"] == p("me")["id"]
+p(path + "/notes", dict(message="Found", phase="INVESTIGATING"))
+assert a(path)["notes"][-1]["message"] == "Found"
+assert len(p("incidents/map")["points"]) == 1
+print("Filings / jurisdiction / privacy passed")
