@@ -132,7 +132,7 @@ class Security {
             UsernamePasswordAuthenticationFilter.class)
         .authorizeHttpRequests(
             a ->
-                a.requestMatchers("/api/auth/**", "/auth/callback/**", "/error")
+                a.requestMatchers("/", "/index.html", "/assets/**", "/zenclods.webp", "/api/auth/**", "/auth/callback/**", "/error")
                     .permitAll()
                     .anyRequest()
                     .authenticated())
