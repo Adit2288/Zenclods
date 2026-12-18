@@ -1,3 +1,4 @@
+import { Monitor } from './modules/Safety';
 import React, { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
@@ -342,7 +343,7 @@ function Desk() {
     );
   }
   return (
-    <main className="desk">
+    <main className={label === 'Zencolds Prime' ? 'desk prime-desk' : 'desk'}>
       <aside>
         <Logo go={() => go('Home')} />
         <nav>
@@ -373,6 +374,7 @@ function Desk() {
             {label}
           </b>
           <span>
+            <Monitor />
             {me.name} <em>{me.user_role}</em>
           </span>
         </header>
@@ -389,13 +391,16 @@ function App() {
     [version, bump] = useState(0),
     [msg, notify] = useState(''),
     [page, go] = useState('Home');
+  const prime = useRef({});
   const logout = () => {
+    prime.current = {};
     set(null);
     go('Home');
     assign({ districts: [], stations: [] });
   };
   const reload = async () => {
     const user = await api('me');
+    if (user.id !== prime.current.owner) prime.current = { owner: user.id };
     set(user);
   };
   useEffect(() => {
@@ -426,7 +431,7 @@ function App() {
     }
   };
   return (
-    <Context.Provider value={{ me, version, refresh, areas, reload, logout, act, notify, go, page }}>
+    <Context.Provider value={{ me, prime: prime.current, version, refresh, areas, reload, logout, act, notify, go, page }}>
       {me === undefined ? null : me ? <Desk /> : <Welcome />}
       {msg && (
         <button role="alert" className="toast" onClick={() => notify('')}>
