@@ -103,3 +103,40 @@ p(path + "/notes", dict(message="Found", phase="INVESTIGATING"))
 assert a(path)["notes"][-1]["message"] == "Found"
 assert len(p("incidents/map")["points"]) == 1
 print("Filings / jurisdiction / privacy passed")
+officer = account("DNCRP")
+bar = str(random.randint(1000000000000, 9999999999999))
+product = dict(
+    barcode=bar, name="Rice", manufacturer="QA", license="QA", source="QA", mrp=120
+)
+admin("products", product)
+admin("products", dict(product, mrp=125))
+prod = a("products/" + bar + "?paid=150")
+assert prod["extra"] == 25 and len(prod["history"]) == 2
+b = dict(
+    barcode=bar,
+    name="Rice",
+    mrp=125,
+    paid=150,
+    description="Extra charge",
+    district=d,
+    shop="QA Shop",
+    address="Gate",
+)
+a("complaints", dict(b, mrp=90), status=400)
+dn = a("complaints", b)["ref"]
+cl = "complaints/" + dn
+p(cl, status=404)
+assert officer(cl)["extra"] == 25
+en = dict(phase="REVIEW", action="Checked", rewardStatus="PENDING", fine=0, reward=0)
+officer(cl, dict(en, phase="RESOLVED"), "PATCH", 400)
+officer(cl, en, "PATCH")
+officer(
+    cl, dict(en, phase="ACTION", rewardStatus="APPROVED", fine=500, reward=100), "PATCH"
+)
+officer(
+    cl,
+    dict(en, phase="RESOLVED", rewardStatus="DISBURSED", fine=500, reward=100),
+    "PATCH",
+)
+assert len(a(cl)["history"]) == 3 and officer("consumer-stats")[0]["fines"] == 500
+print("Catalog / DNCRP / reward sequence passed")
