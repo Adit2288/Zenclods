@@ -7,10 +7,11 @@ export const date = (s) =>
     dateStyle: 'medium',
     timeStyle: 'short',
   });
-export async function api(path, body, method = body ? 'POST' : 'GET') {
+export async function api(path, body, method = body ? 'POST' : 'GET', signal) {
   const form = body instanceof FormData;
   const r = await fetch('/api/' + path, {
     method,
+    signal,
     headers: { 'X-Zenclods': '1', ...(!form && body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? (form ? body : JSON.stringify(body)) : undefined,
   });

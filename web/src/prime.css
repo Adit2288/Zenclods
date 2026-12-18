@@ -1,0 +1,764 @@
+.desk.prime-desk {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  --zp-edge: #ffffff19;
+  --zp-tint: #bcacff;
+}
+.prime-desk .work {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 65% at 50% 32%, #151126a1, transparent 94%), #0b0b10;
+}
+.prime-desk .work > header {
+  flex: none;
+  padding-block: 15px;
+  background: #0d0d13b8;
+  border-color: #ffffff10;
+}
+.prime-desk .work > header b svg {
+  color: var(--zp-tint);
+}
+.prime-desk .content {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+.zp {
+  margin: 0 auto;
+  padding: 0 26px;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 810px);
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+}
+.zp button {
+  font-size: 14px;
+  font-weight: 550;
+}
+.zp button:focus-visible {
+  outline: 2px solid #c0afff;
+  outline-offset: 2px;
+}
+.zp button:disabled {
+  cursor: default;
+}
+.zp-welcome {
+  margin-block: auto;
+  position: relative;
+  padding: 24px 0 30px;
+  text-align: center;
+}
+.zp-orb {
+  position: relative;
+  width: clamp(100px, 16vh, 148px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+}
+.zp-orb::before {
+  position: absolute;
+  content: '';
+  inset: -95% -140%;
+  background: radial-gradient(ellipse, #7251f246, #733bee13 40%, transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+}
+.zp-orb canvas {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(2px 1px 12px #8351ffaa);
+  animation: zp-float 9s ease-in-out infinite alternate;
+}
+@keyframes zp-float {
+  from {
+    transform: translateY(-2px) rotate(-12deg);
+  }
+  to {
+    transform: translateY(3px) rotate(20deg);
+  }
+}
+.zp h1 {
+  font-size: clamp(34px, 3.75vw, 52px);
+  line-height: 1.16;
+  font-weight: 650;
+  letter-spacing: -0.052em;
+}
+.zp h1 span {
+  background: linear-gradient(110deg, #e0cbff 5%, #baa7ff 55%, #a28bff);
+  background-clip: text;
+  color: transparent;
+}
+.zp-sub {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #aaa6b8;
+  margin-top: 14px;
+}
+.zp-quick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: clamp(24px, 5vh, 46px) auto 0;
+}
+.zp-quick .zp-mint {
+  --tone: #83dcca;
+}
+.zp-quick .zp-purple {
+  --tone: #bfadff;
+}
+.zp-quick .zp-gold {
+  --tone: #f6bc83;
+}
+.zp-quick button {
+  display: grid;
+  grid-template-columns: 1fr 18px;
+  justify-items: start;
+  text-align: left;
+  gap: 19px 4px;
+  background: linear-gradient(110deg, #ffffff05, transparent), #16151e;
+  border: 1px solid var(--zp-edge);
+  border-radius: 18px;
+  padding: 18px 19px;
+  min-width: 0;
+}
+.zp-quick button:hover {
+  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+  transform: translateY(-3px);
+  background: color-mix(in srgb, var(--tone) 7%, #15141b);
+}
+.zp-quick button span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 11%, transparent);
+}
+.zp-quick button span svg {
+  width: 19px;
+  height: 19px;
+}
+.zp-quick button > svg {
+  color: #898594;
+  align-self: start;
+}
+.zp-quick b {
+  grid-column: span 2;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+.zp-dock {
+  flex: none;
+  position: relative;
+  padding-bottom: clamp(16px, 4vh, 38px);
+}
+.zp-composer {
+  border-radius: 24px;
+  padding: 17px 15px 13px 19px;
+  background:
+    linear-gradient(#1a1922, #18171f) padding-box,
+    linear-gradient(125deg, #766396, #42394f 45%, #554576) border-box;
+  border: 1px solid transparent;
+  box-shadow:
+    0 13px 35px #0003,
+    0 0 36px #8562ff09;
+  transition: box-shadow 0.2s;
+}
+.zp-composer:focus-within {
+  background:
+    linear-gradient(#1c1a26, #191821) padding-box,
+    linear-gradient(100deg, #9779f7, #7357bd 52%, #c1a1ee) border-box;
+  box-shadow:
+    0 8px 36px #0003,
+    0 0 0 3px #9272ff12;
+}
+.zp textarea,
+.zp textarea:focus {
+  display: block;
+  padding: 2px 3px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+  border: 0;
+  outline: none;
+  border-radius: 0;
+  background: transparent;
+  resize: none;
+  margin: 0 0 16px;
+  scrollbar-width: thin;
+}
+.zp textarea::placeholder {
+  color: #a19bad;
+}
+.zp-line,
+.zp-sendarea,
+.zp-tools,
+.zp-byline,
+.zp-wait,
+.zp-error,
+.zp-chips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.zp-line {
+  justify-content: space-between;
+}
+.zp-sendarea {
+  gap: 12px;
+}
+.zp-sendarea .zp-send {
+  border-radius: 14px;
+  width: 41px;
+  height: 41px;
+  padding: 0;
+  color: #211b34;
+  background: #c6b5ff;
+  border-color: transparent;
+}
+.zp-send svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2;
+}
+.zp-sendarea .zp-send:disabled {
+  opacity: 0.76;
+}
+.zp-sendarea .zp-send:hover:not(:disabled) {
+  background: #dfd5ff;
+}
+.zp-foot {
+  color: #9994a7;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 13px;
+  text-align: center;
+}
+.zp-modes {
+  position: relative;
+}
+.zp .zp-mode {
+  border-radius: 12px;
+  padding: 8px 10px;
+  border-color: #ffffff10;
+  background: #ffffff06;
+  color: #e0d9f5;
+  font-size: 13px;
+  gap: 8px;
+}
+.zp-mode svg {
+  color: #baabff;
+  width: 16px;
+  height: 16px;
+}
+.zp-mode svg:last-child {
+  color: #b6b2c1;
+  width: 14px;
+}
+.zp .zp-mode:hover {
+  background: #ffffff10;
+}
+.zp-pop {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% + 9px);
+  left: -7px;
+  width: min(330px, calc(100vw - 52px));
+  padding: 10px;
+  background: #1d1c26;
+  border-radius: 18px;
+  border: 1px solid #ffffff25;
+  box-shadow: 0 10px 40px #0008;
+  max-height: min(52dvh, 430px);
+  overflow: auto;
+}
+.zp-pop .zp-line {
+  margin: 0 3px 6px 9px;
+  font-size: 14px;
+}
+.zp-pop .zp-option {
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 9px;
+  border: 1px solid transparent;
+  gap: 10px;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 13px;
+  background: transparent;
+}
+.zp-pop .zp-option b {
+  font-weight: 600;
+}
+.zp-pop .zp-option small {
+  margin-top: 3px;
+  color: #c7c4d2;
+  overflow-wrap: anywhere;
+}
+.zp-pop .zp-option svg {
+  color: var(--zp-tint);
+}
+.zp-pop .zp-option[aria-pressed='true'],
+.zp-pop .zp-option:hover:not(:disabled) {
+  background: #b497ff11;
+}
+.zp-pop .zp-option:disabled {
+  opacity: 0.75;
+}
+.zp-pop .zp-recheck {
+  width: 100%;
+  margin-top: 7px;
+  font-size: 13px;
+  color: #d5caff;
+}
+.zp-active {
+  width: min(100%, 850px);
+}
+.zp-tools {
+  padding-top: 14px;
+  justify-content: flex-end;
+}
+.zp .zp-secondary,
+.zp .zp-chips button {
+  font-size: 13px;
+  border: 1px solid #ffffff20;
+  background: #ffffff05;
+  color: #d5cfde;
+  padding: 9px 13px;
+  border-radius: 13px;
+}
+.zp-secondary svg,
+.zp-chips button svg {
+  width: 16px;
+  height: 16px;
+}
+.zp .zp-secondary:hover,
+.zp .zp-chips button:hover {
+  background: #ab8aff17;
+  color: #e0d1ff;
+}
+.zp-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  margin: 4px -18px 12px;
+  padding: 18px 18px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #41394f transparent;
+  overflow-wrap: anywhere;
+}
+.zp-user {
+  padding: 12px 18px;
+  max-width: 80%;
+  width: fit-content;
+  margin: 0 0 22px auto;
+  line-height: 1.6;
+  background: #302747;
+  border: 1px solid #bda7ff1a;
+  color: #f6f0ff;
+  border-radius: 20px 20px 5px 20px;
+  white-space: pre-wrap;
+}
+.zp-answer {
+  display: flex;
+  gap: 14px;
+  margin: 0 0 30px;
+}
+.zp-avatar {
+  border-radius: 13px;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #dbcaff;
+  border: 1px solid #b9a1ff40;
+  background: linear-gradient(145deg, #62469777, #2a204b88);
+}
+.zp-byline {
+  min-height: 33px;
+  gap: 9px;
+}
+.zp-byline strong {
+  font-weight: 650;
+}
+.zp-byline span {
+  font-size: 11px;
+  color: var(--zp-tint);
+}
+.zp-body {
+  min-width: 0;
+  flex: 1;
+}
+.zp-text {
+  line-height: 1.68;
+  white-space: pre-wrap;
+  color: #dedce6;
+  font-size: 16px;
+  max-width: 68ch;
+}
+.zp .zp-icon {
+  margin-left: auto;
+  color: #a5a0b3;
+  border: 0;
+  background: none;
+  padding: 7px;
+  border-radius: 10px;
+}
+.zp-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.zp .zp-icon:hover {
+  background: #ffffff10;
+  color: white;
+}
+.zp-draft,
+.zp .zp-case {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  border-radius: 16px;
+  padding: 15px;
+  gap: 12px;
+  border: 1px solid #bc99ff30;
+  background: #a885ff0b;
+  margin-top: 14px;
+  max-width: 550px;
+  font-size: 14px;
+  color: #ede9fd;
+}
+.zp-draft > svg {
+  color: #c6b0ff;
+  width: 21px;
+  height: 21px;
+}
+.zp-draft small,
+.zp-case small {
+  margin-top: 4px;
+  color: #b4adbf;
+}
+.zp-draft button,
+.zp-case span {
+  margin-left: auto;
+  color: #dfd3ff;
+  white-space: nowrap;
+}
+.zp-draft button {
+  font-size: 13px;
+  padding: 10px 12px;
+  border: 1px solid #b999ff30;
+  background: #b990ff17;
+}
+.zp-case span {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #85d8c8;
+}
+.zp-case > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.zp-case:hover,
+.zp-draft button:hover {
+  background: #b990ff24;
+}
+.zp .zp-chips {
+  flex-wrap: wrap;
+  margin-top: 15px;
+  gap: 7px;
+}
+.zp-body > .zp-secondary,
+.zp-notice {
+  margin-top: 12px;
+}
+.zp-wait {
+  color: var(--zp-tint);
+  font-size: 14px;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+.zp-wait svg {
+  margin-right: 6px;
+}
+.zp-wait span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: zp-pulse 1.1s infinite alternate;
+}
+.zp-wait span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.zp-wait span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes zp-pulse {
+  to {
+    opacity: 0.2;
+    transform: translateY(-3px);
+  }
+}
+.zp-error {
+  flex-wrap: wrap;
+  color: #ffc7c7;
+  margin: 8px 0 24px;
+}
+@media (max-width: 820px) {
+  .desk.prime-desk {
+    display: flex;
+    flex-direction: column;
+  }
+  .prime-desk aside {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+  }
+  .prime-desk aside nav {
+    min-width: 0;
+  }
+  .prime-desk aside nav button {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .prime-desk .work {
+    flex: 1;
+  }
+  .prime-desk .work > header {
+    padding: 9px 15px;
+  }
+  .prime-desk .work > header > span {
+    font-size: 0;
+    gap: 0;
+  }
+  .prime-desk .work > header > span em {
+    display: none;
+  }
+  .prime-desk .work > header .danger {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  .zp {
+    padding: 0 16px;
+  }
+  .zp-thread {
+    margin-inline: -8px;
+    padding-inline: 8px;
+  }
+  .zp-dock {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 580px) {
+  .zp-orb {
+    width: 95px;
+    margin-bottom: 10px;
+  }
+  .zp-sub {
+    font-size: 14px;
+    max-width: 290px;
+    margin: 10px auto 0;
+  }
+  .zp-quick {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .zp-quick button {
+    grid-template-columns: auto 1fr auto;
+    padding: 10px 13px;
+    gap: 12px;
+    align-items: center;
+    border-radius: 15px;
+  }
+  .zp-quick button > svg {
+    order: 2;
+    align-self: center;
+  }
+  .zp-quick button span {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+  }
+  .zp-quick button b {
+    grid-column: auto;
+    font-size: 14px;
+  }
+  .zp-welcome {
+    padding: 14px 0 20px;
+  }
+  .zp .zp-draft {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 12px;
+  }
+  .zp-draft button {
+    width: 100%;
+    grid-column: span 2;
+  }
+  .zp .zp-case {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 12px;
+  }
+  .zp-case span {
+    grid-column: 1;
+    margin-left: 0;
+  }
+  .zp-case > svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .zp-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+  .zp-answer {
+    gap: 9px;
+    margin-bottom: 23px;
+  }
+  .zp-user {
+    max-width: 89%;
+  }
+  .zp-text {
+    font-size: 15px;
+  }
+  .zp-composer {
+    padding: 12px;
+    border-radius: 20px;
+  }
+  .zp textarea {
+    margin-bottom: 10px;
+  }
+  .zp-foot {
+    font-size: 11px;
+  }
+}
+@media (max-height: 750px) {
+  .zp-orb {
+    width: 82px;
+    margin-bottom: 8px;
+  }
+  .zp-quick {
+    margin-top: 16px;
+  }
+  .zp-quick button {
+    padding-block: 9px;
+    gap: 8px;
+  }
+  .zp-sub {
+    margin-top: 6px;
+  }
+  .zp-welcome {
+    padding: 10px 0 14px;
+  }
+  .zp-dock {
+    padding-bottom: 10px;
+  }
+}
+@media (max-height: 680px) {
+  .zp-sub,
+  .zp-foot {
+    display: none;
+  }
+  .zp-welcome {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+  }
+  .zp-orb {
+    width: 55px;
+  }
+  .zp h1 {
+    font-size: 26px;
+  }
+  .zp-tools {
+    padding-top: 4px;
+  }
+  .zp-tools button {
+    padding-block: 6px;
+  }
+}
+@media (max-height: 490px) {
+  .prime-desk .work > header {
+    padding-block: 4px;
+  }
+  .prime-desk aside {
+    padding-block: 4px;
+  }
+  .zp-tools {
+    padding: 0;
+  }
+  .zp-composer {
+    padding: 8px 12px;
+  }
+  .zp textarea {
+    margin-bottom: 4px;
+  }
+  .zp-orb {
+    display: none;
+  }
+  .zp textarea {
+    max-height: 52px;
+  }
+}
+
+@media (max-height: 490px) and (max-width: 820px) {
+  .prime-desk aside .logo {
+    display: none;
+  }
+  .prime-desk aside nav {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .prime-desk aside button {
+    padding: 6px 9px;
+  }
+}
+@media (max-height: 380px) {
+  .zp .zp-secondary {
+    padding: 4px 8px;
+  }
+  .zp textarea {
+    max-height: 32px;
+  }
+}
+@media (max-width: 360px) {
+  .zp-sendarea small {
+    font-size: 10px;
+  }
+  .zp-sendarea {
+    gap: 5px;
+  }
+  .zp .zp-mode {
+    gap: 5px;
+  }
+  .zp-mode svg:first-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zp-orb canvas,
+  .zp-wait span {
+    animation: none;
+  }
+}

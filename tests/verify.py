@@ -140,3 +140,79 @@ officer(
 )
 assert len(a(cl)["history"]) == 3 and officer("consumer-stats")[0]["fines"] == 500
 print("Catalog / DNCRP / reward sequence passed")
+alert = dict(lat=lat, lng=90.42, landmark="Gate", key=secrets.token_hex(16))
+ref2 = a("alerts", alert)["ref"]
+assert a("alerts", alert)["ref"] == ref2
+alerts = "alerts/" + ref2
+p(alerts, dict(phase="CLOSED"), "PATCH", 400)
+p(alerts, dict(phase="ACCEPTED"), "PATCH")
+a(alerts, dict(phase="CANCELLED"), "PATCH")
+assert len(a(alerts)) == 3
+p(alerts, dict(phase="RESPONDING"), "PATCH", 400)
+print("SOS routing, replay and cancellation passed")
+target = "2026-12-12T15:20"
+forecast = {"station": s, "target": target, "weather": "Clear"}
+admin("planning", forecast, status=400)
+admin(
+    "admin/areas",
+    dict(name="Station B" + key, kind="station", district=d, lat=lat + 0.14, lng=90.42),
+)
+for i in range(32):
+    a(
+        "incidents",
+        dict(
+            kind="CR",
+            title="Fixture",
+            description="For testing",
+            category="Theft",
+            lat=lat if i % 2 == 0 else lat + 0.14,
+            lng=90.42,
+            weather="Clear",
+            landmark="Gate",
+            occurred="2026-01-12T15:20",
+        ),
+    )
+assert admin("planning", forecast)["score"] == 50
+assert len(admin("planning")["forecasts"])
+print("Planning model passed")
+assert "INVESTIGATING" in a("assistant", dict(message=ref))["reply"]
+assert "INVESTIGATING" not in other("assistant", dict(message=ref))["reply"]
+print("Assistant privacy passed")
+
+# Prime always checks case ownership, even with an active AI mode.
+def prime(message, **more):
+    return a("assistant", dict(message=message, **more))
+
+
+p("assistant/capabilities", status=403)
+admin("assistant", dict(message="Hello"), status=403)
+a("assistant", dict(message=" "), status=400)
+a("assistant", dict(message="X" * 1001), status=400)
+assert prime("Hello")["intent"] == "greeting"
+assert prime("What is my complaint status?")["intent"] == "tracking"
+assert prime(dn.lower(), mode="local")["records"][0]["phase"] == "RESOLVED"
+assert prime(ref2)["records"][0]["phase"] == "CANCELLED"
+assert not other("assistant", dict(message=dn))["records"]
+assert not other("assistant", dict(message="Show my recent reports"))["records"]
+assert prime("I lost my wallet")["draft"]["kind"] == "GD"
+assert prime("আমার ফোন চুরি হয়েছে")["draft"]["kind"] == "CR"
+assert prime("Where can I attach evidence?")["intent"] == "guide"
+assert prime("I need SOS")["intent"] == "safety"
+assert prime("Hello", mode="cloud", external=False)["source"] == "tools"
+assert prime("Barcode " + bar + ", paid 150")["draft"]["name"] == "Rice"
+assert not prime("Paid 125, MRP 125")["draft"].get("description")
+assert "0.10" in prime("Paid 123.45, MRP 123.35")["reply"]
+cost = prime("Shop charged 240, MRP 190")
+assert "৳50" in cost["reply"] and cost["draft"]["mrp"] == "190"
+fixed = prime("Actually I paid 260", context=cost)
+assert "৳70" in fixed["reply"] and fixed["draft"]["paid"] == "260"
+assert prime("190", context=prime("Paid 240"))["draft"]["mrp"] == "190"
+print("Prime tracking, drafts, price corrections and access checks passed")
+
+assert prime("Missing text test")["intent"] == "guide"
+assert "৳100" in prime("Paid Tk 1,200, MRP 1,100")["reply"]
+assert prime("200", context=cost)["intent"] == "price"
+lost = prime("I lost my bag")
+appended = prime("Near the bus stop", context=lost)
+assert appended["draft"]["description"] == "I lost my bag\nNear the bus stop"
+print("Prime ambiguity and draft follow-ups passed")

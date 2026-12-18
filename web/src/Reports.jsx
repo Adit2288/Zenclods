@@ -281,15 +281,17 @@ function Record({ id, Extra }) {
   );
 }
 export function Queue({ consumer = false, Editor, Extra }) {
-  const { me } = useApp(),
+  const { me, prime } = useApp(),
     rows = useQuery('filings?consumer=' + consumer, 20000);
-  const [id, set] = useState(),
+  const [id, set] = useState(() => me.user_role === 'CITIZEN' ? prime.focus : null),
     [q, search] = useState(''),
     [assigned, showAssigned] = useState(!consumer && me.user_role === 'POLICE');
-  const draft = sessionStorage.getItem(consumer ? 'draftDN' : 'draftCR');
+  const draft = prime.focus ? null : prime.draft ? JSON.stringify(prime.draft) : sessionStorage.getItem(consumer ? 'draftDN' : 'draftCR');
   const [writing, write] = useState(Boolean(draft)),
     [initial] = useState(() => JSON.parse(draft || '{}'));
   useEffect(() => {
+    prime.draft = null;
+    prime.focus = null;
     sessionStorage.removeItem(consumer ? 'draftDN' : 'draftCR');
   }, []);
   if (writing && me.user_role === 'CITIZEN')
